@@ -21,14 +21,13 @@
             text-align: center;
         }
 
-        /* 动态渐变背景 */
         @keyframes gradientBG {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* --- 满屏飘落爱心特效 --- */
+        /* 满屏飘落爱心特效 */
         .heart {
             position: absolute;
             top: -10vh;
@@ -45,12 +44,12 @@
             100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
         }
 
-        /* --- 卡片内容区 --- */
+        /* 卡片内容区 */
         .card {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
-            padding: 40px 50px;
+            padding: 25px 35px 20px 35px;
             border-radius: 25px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.1);
@@ -60,9 +59,7 @@
             max-width: 95vw;
             position: relative;
         }
-        @keyframes popIn {
-            to { transform: scale(1); }
-        }
+        @keyframes popIn { to { transform: scale(1); } }
 
         .card:hover {
             box-shadow: 0 25px 60px rgba(255, 107, 129, 0.3), inset 0 0 30px rgba(255, 255, 255, 0.2);
@@ -71,20 +68,20 @@
 
         /* 蛋糕图标动画 */
         .cake {
-            font-size: 5em;
-            margin: 0 0 10px 0;
+            font-size: 4em;
+            margin: 0 0 5px 0;
             animation: bounce 1.5s infinite alternate ease-in-out;
             display: inline-block;
         }
         @keyframes bounce {
             from { transform: translateY(0) scale(1); }
-            to { transform: translateY(-15px) scale(1.05); }
+            to { transform: translateY(-10px) scale(1.05); }
         }
 
         /* 标题发光与渐变 */
         h1 {
-            font-size: 2.8em;
-            margin: 0 0 15px 0;
+            font-size: 2.4em;
+            margin: 0 0 10px 0;
             background: -webkit-linear-gradient(45deg, #f6d365, #fda085, #f6d365);
             background-size: 200% auto;
             -webkit-background-clip: text;
@@ -93,41 +90,39 @@
             font-weight: bold;
             letter-spacing: 2px;
         }
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
+        @keyframes shine { to { background-position: 200% center; } }
         @keyframes pulse {
             from { transform: scale(1); filter: drop-shadow(0 0 5px rgba(253, 160, 133, 0.5)); }
             to { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(253, 160, 133, 0.8)); }
         }
 
-        /* --- 实时计时器区域 --- */
+        /* 实时计时器区域 */
         .timer-container {
-            margin: 20px 0 25px 0;
+            margin: 10px 0 15px 0;
             animation: fadeIn 2s ease-in-out;
         }
         .timer-title {
-            font-size: 1.1em;
+            font-size: 0.95em;
             color: #ff9a9e;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             letter-spacing: 1px;
         }
         .timer-box {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         .time-block {
             background: rgba(255, 255, 255, 0.15);
             border-radius: 10px;
-            padding: 10px 15px;
-            min-width: 60px;
+            padding: 6px 10px;
+            min-width: 45px;
             box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.2);
         }
         .time-num {
-            font-size: 1.8em;
+            font-size: 1.4em;
             font-weight: bold;
             font-family: 'Arial', sans-serif;
             color: #fff;
@@ -135,15 +130,15 @@
             display: block;
         }
         .time-label {
-            font-size: 0.8em;
+            font-size: 0.7em;
             color: #ddd;
-            margin-top: 5px;
+            margin-top: 2px;
         }
         .colon {
-            font-size: 1.5em;
+            font-size: 1.2em;
             color: #fff;
             font-weight: bold;
-            padding-bottom: 15px;
+            padding-bottom: 10px;
         }
 
         @keyframes fadeIn {
@@ -153,29 +148,29 @@
 
         /* 祝福语文字 */
         p {
-            font-size: 1.1em;
-            line-height: 1.8;
+            font-size: 1.05em;
+            line-height: 1.5;
             color: #e0e0e0;
-            margin: 12px 0;
+            margin: 6px 0;
             animation: fadeIn 2s ease-in-out 0.5s both;
         }
 
-        /* --- 播放按钮 --- */
+        /* 主录音播放按钮 */
         .play-btn {
             background: rgba(255, 255, 255, 0.1);
             border: 2px solid rgba(255, 255, 255, 0.4);
             border-radius: 50px;
-            padding: 12px 35px;
-            font-size: 1.15em;
+            padding: 10px 30px;
+            font-size: 1.05em;
             color: white;
             cursor: pointer;
-            margin-top: 20px;
+            margin-top: 15px;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             font-family: 'Microsoft YaHei', sans-serif;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             margin-left: auto;
             margin-right: auto;
             outline: none;
@@ -185,9 +180,7 @@
             transform: scale(1.08);
             box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
         }
-        .play-btn:active {
-            transform: scale(0.95);
-        }
+        .play-btn:active { transform: scale(0.95); }
         
         .playing {
             animation: playingBounce 1s infinite alternate;
@@ -198,9 +191,105 @@
             to { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 107, 129, 0.6); }
         }
 
+        /* --- 背景音乐播放器控制区 --- */
+        .bgm-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(255,255,255,0.2);
+        }
+        
+        .bgm-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 8px;
+        }
+
+        .bgm-icon-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: 0.3s;
+            outline: none;
+        }
+        .bgm-icon-btn:hover {
+            opacity: 1;
+            transform: scale(1.2);
+            color: #ff9a9e;
+        }
+
+        .bgm-play-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+            outline: none;
+        }
+        .bgm-play-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* 新增：歌曲名字显示区 */
+        .song-title {
+            font-size: 13px;
+            color: #ff9a9e;
+            margin-bottom: 8px;
+            max-width: 250px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis; /* 名字太长会自动显示省略号 */
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .bgm-volume {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* 音量滑块自定义样式 */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 80px;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            background: #ff9a9e;
+            margin-top: -4px;
+            box-shadow: 0 0 5px rgba(255, 154, 158, 0.8);
+        }
+
         .signature {
-            font-size: 1em;
-            margin-top: 25px;
+            font-size: 0.95em;
+            margin-top: 15px;
+            margin-bottom: 0;
             color: #fda085;
             opacity: 0.9;
             animation: fadeIn 2s ease-in-out 1s both;
@@ -231,12 +320,36 @@
         <p>愿你新的一岁里，所有的愿望都能实现，<br>愿你每一天都充满阳光和快乐。</p>
         <p>岁岁平安，万事胜意！</p>
 
-        <!-- 音频模块 -->
+        <!-- 主录音模块 -->
         <audio id="myAudio" src="给小王的话.mp3"></audio>
-        
         <button class="play-btn" onclick="togglePlay()" id="btn">
             <span id="btnIcon">▶</span> <span id="btnText">想跟你说的话</span>
         </button>
+
+        <!-- 背景音乐模块 -->
+        <div class="bgm-control">
+            <div class="bgm-buttons">
+                <button class="bgm-icon-btn" onclick="prevBGM()" title="上一首">⏮</button>
+                <button class="bgm-play-btn" onclick="toggleBGM()" id="bgmPlayBtn" title="播放/暂停">▶</button>
+                <button class="bgm-icon-btn" onclick="nextBGM()" title="下一首">⏭</button>
+            </div>
+            
+            <!-- 显示歌曲名字 -->
+            <div class="song-title" id="songTitleDisplay">加载中...</div>
+
+            <!-- 四首背景音乐 (添加了 data-name 属性来方便提取名字) -->
+            <!-- 请在 data-name 里填入你想要显示的歌名 -->
+            <audio class="bgm-audio" src="River Flows In You.flac" data-name="River Flows In You"></audio>
+            <audio class="bgm-audio" src="圣诞快乐劳伦斯先生.mp3" data-name="圣诞快乐劳伦斯先生"></audio>
+            <audio class="bgm-audio" src="夜的钢琴曲5.flac" data-name="夜的钢琴曲5"></audio>
+            <audio class="bgm-audio" src="Always with me.flac" data-name="Always with me"></audio>
+
+            <div class="bgm-volume">
+                <span style="font-size: 14px; opacity: 0.8;">🔊</span>
+                <input type="range" id="volumeControl" min="0" max="1" step="0.05" value="0.3">
+                <span id="bgmTrackNum" style="font-size: 12px; opacity: 0.6; margin-left: 5px;">1/4</span>
+            </div>
+        </div>
         
         <p class="signature">
             —— 来自：小毛
@@ -245,37 +358,25 @@
 
     <script>
         // ================= 1. 实时计时器逻辑 =================
-        // 设定开始时间：2021年12月2日 00:00:00
-        // 注意：月份从 0 开始算，11 代表 12月
         const startDate = new Date(2021, 11, 2, 0, 0, 0).getTime();
-
         function updateTimer() {
             const now = new Date().getTime();
             const distance = now - startDate;
-
-            // 计算天、时、分、秒
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
             const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-            // 更新页面上的数字 (使用补零函数让数字不足两位时前面加0，比如 09)
             document.getElementById("days").innerText = days;
             document.getElementById("hours").innerText = padZero(hours);
             document.getElementById("minutes").innerText = padZero(minutes);
             document.getElementById("seconds").innerText = padZero(seconds);
         }
-
-        // 补零函数
-        function padZero(num) {
-            return num < 10 ? "0" + num : num;
-        }
-
-        // 每秒（1000毫秒）刷新一次时间
+        function padZero(num) { return num < 10 ? "0" + num : num; }
         setInterval(updateTimer, 1000);
-        updateTimer(); // 页面刚打开时立刻执行一次，防止出现一秒的延迟
+        updateTimer();
 
-        // ================= 2. 音乐播放控制 =================
+        // ================= 2. 主录音播放控制 =================
         function togglePlay() {
             var audio = document.getElementById("myAudio");
             var btn = document.getElementById("btn");
@@ -295,27 +396,103 @@
             }
         }
 
-        // ================= 3. 满屏飘落爱心特效 =================
+        // ================= 3. 背景音乐播放控制 =================
+        var bgmAudios = document.querySelectorAll('.bgm-audio');
+        var bgmPlayBtn = document.getElementById('bgmPlayBtn');
+        var volumeControl = document.getElementById('volumeControl');
+        var trackNumDisplay = document.getElementById('bgmTrackNum');
+        var songTitleDisplay = document.getElementById('songTitleDisplay');
+        
+        var currentBgmIndex = 0;
+        var isBgmPlaying = false;
+
+        function initBGM() {
+            for (let i = 0; i < bgmAudios.length; i++) {
+                bgmAudios[i].volume = volumeControl.value;
+                bgmAudios[i].removeAttribute('loop');
+                
+                // 如果代码里没写 data-name，就自动从文件名获取（去掉 .flac 后缀）
+                if (!bgmAudios[i].getAttribute('data-name')) {
+                    let src = bgmAudios[i].getAttribute('src');
+                    let name = src.substring(src.lastIndexOf('/') + 1, src.lastIndexOf('.'));
+                    bgmAudios[i].setAttribute('data-name', name);
+                }
+            }
+            updateTrackDisplay();
+        }
+        initBGM();
+
+        // 更新文字显示 (歌名 + 序号)
+        function updateTrackDisplay() {
+            trackNumDisplay.innerText = (currentBgmIndex + 1) + "/" + bgmAudios.length;
+            // 获取 data-name 属性显示在界面上
+            let songName = bgmAudios[currentBgmIndex].getAttribute('data-name');
+            songTitleDisplay.innerText = songName;
+        }
+
+        volumeControl.addEventListener('input', function() {
+            for (let i = 0; i < bgmAudios.length; i++) {
+                bgmAudios[i].volume = this.value;
+            }
+        });
+
+        function toggleBGM() {
+            if (isBgmPlaying) {
+                bgmAudios[currentBgmIndex].pause();
+                bgmPlayBtn.innerHTML = "▶";
+                isBgmPlaying = false;
+            } else {
+                bgmAudios[currentBgmIndex].play();
+                bgmPlayBtn.innerHTML = "⏸";
+                isBgmPlaying = true;
+            }
+        }
+
+        function nextBGM() {
+            bgmAudios[currentBgmIndex].pause();
+            bgmAudios[currentBgmIndex].currentTime = 0; 
+            currentBgmIndex = (currentBgmIndex + 1) % bgmAudios.length;
+            updateTrackDisplay();
+            if (isBgmPlaying) {
+                bgmAudios[currentBgmIndex].play();
+            }
+        }
+
+        function prevBGM() {
+            bgmAudios[currentBgmIndex].pause();
+            bgmAudios[currentBgmIndex].currentTime = 0;
+            currentBgmIndex = (currentBgmIndex - 1 + bgmAudios.length) % bgmAudios.length;
+            updateTrackDisplay();
+            if (isBgmPlaying) {
+                bgmAudios[currentBgmIndex].play();
+            }
+        }
+
+        bgmAudios.forEach((audio, index) => {
+            audio.addEventListener('ended', function() {
+                if (index === currentBgmIndex) {
+                    nextBGM();
+                }
+            });
+        });
+
+        // ================= 4. 满屏飘落爱心特效 =================
         function createHearts() {
             const heartContainer = document.body;
             const heartCount = 30; 
-
             for (let i = 0; i < heartCount; i++) {
                 let heart = document.createElement("div");
                 heart.classList.add("heart");
                 heart.innerHTML = "❤"; 
-                
                 let size = Math.random() * 20 + 10;
                 heart.style.fontSize = size + "px";
                 heart.style.left = Math.random() * 100 + "vw";
                 heart.style.animationDuration = Math.random() * 10 + 5 + "s";
                 heart.style.animationDelay = Math.random() * 5 + "s";
                 heart.style.opacity = Math.random() * 0.6 + 0.2;
-
                 heartContainer.appendChild(heart);
             }
         }
-        
         createHearts();
     </script>
 </body>
