@@ -93,6 +93,53 @@
             100% { transform: translate(-5vw, 15vh) scale(0.9); }
         }
 
+        /* --- 新增：斜向划过的流星特效 --- */
+        .meteor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px rgba(255, 154, 158, 0.8);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0;
+            /* 通过伪元素做拖尾 */
+            transform: rotate(-35deg);
+            animation: meteorFall linear infinite;
+        }
+
+        .meteor::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(to left, rgba(255,255,255,0.9), rgba(255,154,158,0.6), transparent);
+            transform: translateY(-50%);
+            border-radius: 50%;
+        }
+
+        @keyframes meteorFall {
+            0% {
+                transform: rotate(-35deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            80% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: rotate(-35deg) translateX(120vw);
+                opacity: 0;
+            }
+        }
+
         /* 飘落爱心和星光 */
         .heart, .star {
             position: absolute;
@@ -150,13 +197,12 @@
             to { transform: translateY(-12px) scale(1.06) rotate(2deg); }
         }
 
-        /* ⭐ 标题：彻底放弃模糊阴影，改用实心亮色 + 清晰细描边 ⭐ */
+        /* 标题：实心亮奶油黄 + 清晰细描边 */
         h1 {
             font-family: 'Ma Shan Zheng', 'KaiTi', cursive;
             font-size: 3.5em;
             margin: 0 0 12px 0;
-            color: #fff3b0; /* 实心亮奶油黄，不搞透明渐变 */
-            /* 用多重 text-shadow 模拟出清晰硬朗的立体描边，不模糊 */
+            color: #fff3b0;
             text-shadow: 
                 -1.5px -1.5px 0 #4a154b,  
                  1.5px -1.5px 0 #4a154b,
@@ -391,6 +437,8 @@
         <div class="aurora blue"></div>
     </div>
 
+    <!-- 流星会由 JS 动态生成在这里 -->
+
     <div class="card">
         <div class="cake">🎂</div>
         
@@ -404,8 +452,9 @@
             </div>
         </div>
 
-        <p>愿你新的一岁里，所有的愿望都能实现，<br>愿你每一天都充满阳光和快乐。</p>
-        <p>岁岁平安，万事胜意！</p>
+        <!-- 已替换为润色扩充版 2 -->
+        <p>愿你新的一岁，所见皆是温柔与浪漫，<br>愿所有的美好和惊喜，都悄悄奔向你。</p>
+        <p>平安喜乐，万事顺遂，永远被偏爱！</p>
 
         <audio id="myAudio" src="给小王的话.mp3"></audio>
         <button class="play-btn" onclick="togglePlay()" id="btn">
@@ -522,9 +571,10 @@
             }).catch(e => {});
         };
 
-        // 4. 粒子特效
+        // 4. 粒子特效（爱心、星星）+ 新增流星
         function createParticles() {
             const container = document.body;
+            // 爱心
             for (let i = 0; i < 25; i++) {
                 let heart = document.createElement("div");
                 heart.classList.add("heart");
@@ -537,6 +587,7 @@
                 heart.style.opacity = Math.random() * 0.6 + 0.2;
                 container.appendChild(heart);
             }
+            // 星光
             for (let i = 0; i < 20; i++) {
                 let star = document.createElement("div");
                 star.classList.add("star");
@@ -547,6 +598,19 @@
                 star.style.animationDuration = Math.random() * 15 + 10 + "s, " + (Math.random() * 1 + 1) + "s";
                 star.style.animationDelay = Math.random() * 10 + "s, 0s";
                 container.appendChild(star);
+            }
+            // 流星（添加 3 道，错开时间划过，不会太密集）
+            for (let i = 0; i < 3; i++) {
+                let meteor = document.createElement("div");
+                meteor.classList.add("meteor");
+                // 随机起始高度（让流星从不同高度斜着划过）
+                meteor.style.top = (Math.random() * 40) + "vh";
+                meteor.style.left = "-10vw"; // 起点在屏幕左侧外面
+                // 每道流星飞行时间不同（4~8秒）
+                meteor.style.animationDuration = (Math.random() * 4 + 4) + "s";
+                // 错开每次出现的时间
+                meteor.style.animationDelay = (i * 4 + Math.random() * 3) + "s";
+                container.appendChild(meteor);
             }
         }
         createParticles();
