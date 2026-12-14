@@ -8,158 +8,315 @@
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(135deg, #2b1055, #7597de);
-            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1f0b3b, #4a2583, #7597de);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             overflow: hidden;
             color: white;
             text-align: center;
         }
 
-        /* 气球动画 */
-        .balloon {
-            position: absolute;
-            bottom: -100px;
-            width: 50px;
-            height: 65px;
-            background-color: #ff6b81;
-            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-            animation: floatUp 6s linear infinite;
-            opacity: 0.8;
-        }
-        .balloon::before {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            width: 2px;
-            height: 15px;
-            background-color: white;
-            transform: translateX(-50%);
-        }
-        @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        /* 动态渐变背景 */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
-        /* 卡片内容区 */
+        /* --- 满屏飘落爱心特效 --- */
+        .heart {
+            position: absolute;
+            top: -10vh;
+            color: #ff6b81;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 1;
+            opacity: 0;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- 卡片内容区 --- */
         .card {
             background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px 50px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.1);
             z-index: 10;
-            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation: popIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
             transform: scale(0);
+            max-width: 95vw;
+            position: relative;
         }
         @keyframes popIn {
             to { transform: scale(1); }
         }
 
-        h1 {
-            font-size: 3em;
-            margin-top: 0;
-            background: -webkit-linear-gradient(#f6d365, #fda085);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: pulse 2s infinite alternate;
-        }
-        @keyframes pulse {
-            from { transform: scale(1); }
-            to { transform: scale(1.05); }
+        .card:hover {
+            box-shadow: 0 25px 60px rgba(255, 107, 129, 0.3), inset 0 0 30px rgba(255, 255, 255, 0.2);
+            transition: all 0.5s ease;
         }
 
-        p {
-            font-size: 1.2em;
-            line-height: 1.8;
-            color: #e0e0e0;
-            margin: 15px 0;
-        }
-
-        /* 蛋糕图标 */
+        /* 蛋糕图标动画 */
         .cake {
             font-size: 5em;
-            margin: 10px 0;
-            animation: bounce 1s infinite alternate;
+            margin: 0 0 10px 0;
+            animation: bounce 1.5s infinite alternate ease-in-out;
+            display: inline-block;
         }
         @keyframes bounce {
-            from { transform: translateY(0); }
-            to { transform: translateY(-10px); }
+            from { transform: translateY(0) scale(1); }
+            to { transform: translateY(-15px) scale(1.05); }
         }
 
-        /* 新增：音乐播放按钮的样式 */
-        .play-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.5);
-            border-radius: 50px;
-            padding: 10px 30px;
+        /* 标题发光与渐变 */
+        h1 {
+            font-size: 2.8em;
+            margin: 0 0 15px 0;
+            background: -webkit-linear-gradient(45deg, #f6d365, #fda085, #f6d365);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite, pulse 2s infinite alternate;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        @keyframes pulse {
+            from { transform: scale(1); filter: drop-shadow(0 0 5px rgba(253, 160, 133, 0.5)); }
+            to { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(253, 160, 133, 0.8)); }
+        }
+
+        /* --- 实时计时器区域 --- */
+        .timer-container {
+            margin: 20px 0 25px 0;
+            animation: fadeIn 2s ease-in-out;
+        }
+        .timer-title {
             font-size: 1.1em;
+            color: #ff9a9e;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .timer-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .time-block {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 10px 15px;
+            min-width: 60px;
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .time-num {
+            font-size: 1.8em;
+            font-weight: bold;
+            font-family: 'Arial', sans-serif;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+            display: block;
+        }
+        .time-label {
+            font-size: 0.8em;
+            color: #ddd;
+            margin-top: 5px;
+        }
+        .colon {
+            font-size: 1.5em;
+            color: #fff;
+            font-weight: bold;
+            padding-bottom: 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 祝福语文字 */
+        p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin: 12px 0;
+            animation: fadeIn 2s ease-in-out 0.5s both;
+        }
+
+        /* --- 播放按钮 --- */
+        .play-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            padding: 12px 35px;
+            font-size: 1.15em;
             color: white;
             cursor: pointer;
             margin-top: 20px;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             font-family: 'Microsoft YaHei', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-left: auto;
+            margin-right: auto;
+            outline: none;
         }
         .play-btn:hover {
-            background: rgba(255, 255, 255, 0.4);
-            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.08);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
         }
         .play-btn:active {
             transform: scale(0.95);
+        }
+        
+        .playing {
+            animation: playingBounce 1s infinite alternate;
+            border-color: #ff9a9e !important;
+        }
+        @keyframes playingBounce {
+            from { transform: scale(1); box-shadow: 0 0 10px rgba(255, 107, 129, 0.3); }
+            to { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 107, 129, 0.6); }
+        }
+
+        .signature {
+            font-size: 1em;
+            margin-top: 25px;
+            color: #fda085;
+            opacity: 0.9;
+            animation: fadeIn 2s ease-in-out 1s both;
         }
     </style>
 </head>
 <body>
 
-    <!-- 飘动气球 -->
-    <div class="balloon" style="left: 10%; animation-delay: 0s; background-color: #ff4757;"></div>
-    <div class="balloon" style="left: 30%; animation-delay: 2s; background-color: #1e90ff;"></div>
-    <div class="balloon" style="left: 70%; animation-delay: 1s; background-color: #2ed573;"></div>
-    <div class="balloon" style="left: 90%; animation-delay: 3s; background-color: #eccc68;"></div>
-
     <div class="card">
         <div class="cake">🎂</div>
         
-        <!-- 修改这里：把“主角名字”换成过生日的人的名字 -->
         <h1>祝 我最亲爱的小王 生日快乐！</h1>
         
-        <!-- 修改这里：把下面两段话换成你想对他/她说的话 -->
-        <p>愿你在新的一岁里，所有的愿望都能实现，<br>愿你每一天都充满阳光和快乐。</p>
+        <!-- 实时计时器模块 -->
+        <div class="timer-container">
+            <div class="timer-title">我们已经在一起</div>
+            <div class="timer-box">
+                <div class="time-block"><span class="time-num" id="days">0</span><span class="time-label">天</span></div>
+                <div class="colon">:</div>
+                <div class="time-block"><span class="time-num" id="hours">0</span><span class="time-label">时</span></div>
+                <div class="colon">:</div>
+                <div class="time-block"><span class="time-num" id="minutes">0</span><span class="time-label">分</span></div>
+                <div class="colon">:</div>
+                <div class="time-block"><span class="time-num" id="seconds">0</span><span class="time-label">秒</span></div>
+            </div>
+        </div>
+
+        <p>愿你新的一岁里，所有的愿望都能实现，<br>愿你每一天都充满阳光和快乐。</p>
         <p>岁岁平安，万事胜意！</p>
 
-        <!-- 新增：音乐播放器 -->
-        <!-- 修改这里：把 src 里面的 "music.mp3" 换成你上传的音乐文件名（注意后缀） -->
+        <!-- 音频模块 -->
         <audio id="myAudio" src="给小王的话.mp3"></audio>
         
-        <!-- 按钮 -->
-        <button class="play-btn" onclick="playAudio()" id="btn">▶ 想跟你说的话</button>
+        <button class="play-btn" onclick="togglePlay()" id="btn">
+            <span id="btnIcon">▶</span> <span id="btnText">想跟你说的话</span>
+        </button>
         
-        <!-- 修改这里：把“你的名字”换成你的署名 -->
-        <p style="font-size: 1em; margin-top: 30px; color: #fda085;">
+        <p class="signature">
             —— 来自：小毛
         </p>
     </div>
 
-    <!-- 播放控制的脚本 -->
     <script>
-        function playAudio() {
+        // ================= 1. 实时计时器逻辑 =================
+        // 设定开始时间：2021年12月2日 00:00:00
+        // 注意：月份从 0 开始算，11 代表 12月
+        const startDate = new Date(2021, 11, 2, 0, 0, 0).getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = now - startDate;
+
+            // 计算天、时、分、秒
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // 更新页面上的数字 (使用补零函数让数字不足两位时前面加0，比如 09)
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = padZero(hours);
+            document.getElementById("minutes").innerText = padZero(minutes);
+            document.getElementById("seconds").innerText = padZero(seconds);
+        }
+
+        // 补零函数
+        function padZero(num) {
+            return num < 10 ? "0" + num : num;
+        }
+
+        // 每秒（1000毫秒）刷新一次时间
+        setInterval(updateTimer, 1000);
+        updateTimer(); // 页面刚打开时立刻执行一次，防止出现一秒的延迟
+
+        // ================= 2. 音乐播放控制 =================
+        function togglePlay() {
             var audio = document.getElementById("myAudio");
             var btn = document.getElementById("btn");
+            var btnIcon = document.getElementById("btnIcon");
+            var btnText = document.getElementById("btnText");
 
-            // 如果音乐是暂停的，就播放；如果正在播，就暂停
             if (audio.paused) {
                 audio.play();
-                btn.innerHTML = "⏸ 暂停播放";
+                btnIcon.innerHTML = "⏸";
+                btnText.innerHTML = "暂停播放";
+                btn.classList.add("playing");
             } else {
                 audio.pause();
-                btn.innerHTML = "▶ 继续播放";
+                btnIcon.innerHTML = "▶";
+                btnText.innerHTML = "想跟你说的话";
+                btn.classList.remove("playing");
             }
         }
-    </script>
 
+        // ================= 3. 满屏飘落爱心特效 =================
+        function createHearts() {
+            const heartContainer = document.body;
+            const heartCount = 30; 
+
+            for (let i = 0; i < heartCount; i++) {
+                let heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerHTML = "❤"; 
+                
+                let size = Math.random() * 20 + 10;
+                heart.style.fontSize = size + "px";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = Math.random() * 10 + 5 + "s";
+                heart.style.animationDelay = Math.random() * 5 + "s";
+                heart.style.opacity = Math.random() * 0.6 + 0.2;
+
+                heartContainer.appendChild(heart);
+            }
+        }
+        
+        createHearts();
+    </script>
 </body>
 </html>
