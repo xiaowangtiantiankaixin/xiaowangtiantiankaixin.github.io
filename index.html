@@ -134,49 +134,47 @@
             transform: scale(0);
             max-width: 90vw;
             margin-bottom: 110px; 
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 4px 15px rgba(0, 0, 0, 0.7); 
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85); 
         }
         @keyframes popIn { to { transform: scale(1); } }
 
-        /* 优化：精致的 SVG 蛋糕悬浮 */
         .cake {
             font-size: 4.5em;
             margin: 0 0 5px 0;
             animation: bounce 2s infinite alternate ease-in-out;
             display: inline-block;
-            filter: drop-shadow(0 8px 20px rgba(255, 107, 129, 0.7));
+            filter: drop-shadow(0 6px 15px rgba(0,0,0,0.5));
         }
         @keyframes bounce {
             from { transform: translateY(0) scale(1) rotate(-2deg); }
             to { transform: translateY(-12px) scale(1.06) rotate(2deg); }
         }
 
-        /* ⭐ 标题优化：流光 + 温柔呼吸 */
+        /* ⭐ 标题：彻底放弃模糊阴影，改用实心亮色 + 清晰细描边 ⭐ */
         h1 {
             font-family: 'Ma Shan Zheng', 'KaiTi', cursive;
             font-size: 3.5em;
-            margin: 0 0 10px 0;
-            color: #ffeaa7;
-            background: linear-gradient(90deg, #ff9a9e, #fecfef, #f6d365, #ff9a9e);
-            background-size: 300% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite, pulse 2.5s infinite alternate;
+            margin: 0 0 12px 0;
+            color: #fff3b0; /* 实心亮奶油黄，不搞透明渐变 */
+            /* 用多重 text-shadow 模拟出清晰硬朗的立体描边，不模糊 */
+            text-shadow: 
+                -1.5px -1.5px 0 #4a154b,  
+                 1.5px -1.5px 0 #4a154b,
+                -1.5px  1.5px 0 #4a154b,
+                 1.5px  1.5px 0 #4a154b,
+                 0px 4px 8px rgba(0, 0, 0, 0.7);
             font-weight: normal;
-            letter-spacing: 3px;
-            filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9))
-                    drop-shadow(0 3px 5px rgba(0, 0, 0, 0.95))
-                    drop-shadow(0 0 18px rgba(255, 107, 129, 0.9));
+            letter-spacing: 2px;
+            animation: pulse 2.5s infinite alternate;
         }
-        @keyframes shine { to { background-position: 300% center; } }
         @keyframes pulse {
             from { transform: scale(1); }
             to { transform: scale(1.03); }
         }
 
-        /* 计时器优化：大数字带心跳微光 */
+        /* 计时器 */
         .timer-container {
-            margin: 12px 0 18px 0;
+            margin: 10px 0 18px 0;
             animation: fadeIn 2s ease-in-out;
         }
         .timer-title {
@@ -195,15 +193,10 @@
             font-size: 3.2em; 
             font-weight: bold;
             color: #ffffff;
-            text-shadow: 0 0 20px rgba(255, 154, 158, 0.9), 0 3px 8px rgba(0,0,0,0.9);
+            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
             display: inline-block;
             margin-right: 8px;
             font-family: 'Arial', sans-serif;
-            animation: numGlow 2s infinite alternate;
-        }
-        @keyframes numGlow {
-            from { text-shadow: 0 0 15px rgba(255, 154, 158, 0.6), 0 3px 8px rgba(0,0,0,0.9); }
-            to { text-shadow: 0 0 30px rgba(255, 154, 158, 1), 0 0 10px #fff, 0 3px 8px rgba(0,0,0,0.9); }
         }
         .time-label {
             font-size: 1.3em; 
@@ -224,9 +217,9 @@
             animation: fadeIn 2s ease-in-out 0.5s both;
         }
 
-        /* 主录音按钮：带呼吸吸引点击 */
+        /* 主录音按钮 */
         .play-btn {
-            background: rgba(40, 20, 60, 0.45);
+            background: rgba(40, 20, 60, 0.55);
             backdrop-filter: blur(8px);
             border: 2px solid rgba(255, 255, 255, 0.85);
             border-radius: 50px;
@@ -245,16 +238,10 @@
             margin-right: auto;
             outline: none;
             box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-            animation: btnBreath 2.5s infinite alternate;
-        }
-        @keyframes btnBreath {
-            from { box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 0 0 rgba(255, 154, 158, 0.4); }
-            to { box-shadow: 0 6px 20px rgba(0,0,0,0.4), 0 0 20px 8px rgba(255, 154, 158, 0.5); }
         }
         .play-btn:hover {
             background: rgba(255, 255, 255, 0.25);
             transform: scale(1.08);
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
         }
         .play-btn:active { transform: scale(0.95); }
         
@@ -275,7 +262,7 @@
             font-weight: bold;
         }
 
-        /* --- 底部播放器（增加进度条） --- */
+        /* --- 底部播放器 --- */
         .bgm-control {
             position: fixed; 
             bottom: 16px; 
@@ -285,7 +272,7 @@
             flex-direction: row;
             align-items: center;
             gap: 12px;
-            background: rgba(20, 10, 35, 0.6); 
+            background: rgba(20, 10, 35, 0.65); 
             padding: 8px 20px;
             border-radius: 50px;
             backdrop-filter: blur(12px);
@@ -322,7 +309,6 @@
             transform: scale(1.1);
         }
 
-        /* 歌名和进度条组合 */
         .bgm-info {
             display: flex;
             flex-direction: column;
@@ -361,10 +347,6 @@
             gap: 5px;
         }
 
-        .volume-hint {
-            display: none; /* 空间紧凑，隐藏文字提示，留音量图标和条即可 */
-        }
-
         input[type=range] {
             -webkit-appearance: none;
             width: 50px;
@@ -396,7 +378,7 @@
                 padding: 8px 14px;
                 bottom: 12px;
             }
-            .bgm-volume { display: none; } /* 手机端隐藏音量，减小拥挤 */
+            .bgm-volume { display: none; }
         }
     </style>
 </head>
@@ -455,7 +437,7 @@
     </div>
 
     <script>
-        // ================= 1. 精简版计时器逻辑 =================
+        // 1. 计时器
         const startDate = new Date(2021, 11, 2, 0, 0, 0).getTime();
         function updateTimer() {
             const now = new Date().getTime();
@@ -465,7 +447,7 @@
         }
         updateTimer();
 
-        // ================= 2. 主录音播放控制 =================
+        // 2. 主录音
         var myAudio = document.getElementById("myAudio");
         function togglePlay() {
             var btn = document.getElementById("btn");
@@ -485,7 +467,7 @@
             }
         }
 
-        // ================= 3. 背景音乐播放控制 =================
+        // 3. 背景音乐
         var bgmAudio = document.getElementById("bgmAudio");
         var bgmPlayBtn = document.getElementById("bgmPlayBtn");
         var volumeControl = document.getElementById("volumeControl");
@@ -507,13 +489,11 @@
             }
         }
 
-        // 强制单曲循环
         bgmAudio.addEventListener('ended', function() {
             bgmAudio.currentTime = 0;
             bgmAudio.play();
         });
 
-        // 更新进度条
         bgmAudio.addEventListener('timeupdate', function() {
             if (bgmAudio.duration) {
                 var percent = (bgmAudio.currentTime / bgmAudio.duration) * 100;
@@ -521,7 +501,6 @@
             }
         });
 
-        // 点击进度条跳转
         function seekAudio(e) {
             var width = e.currentTarget.clientWidth;
             var clickX = e.clientX - e.currentTarget.getBoundingClientRect().left;
@@ -543,7 +522,7 @@
             }).catch(e => {});
         };
 
-        // ================= 4. 粒子特效 =================
+        // 4. 粒子特效
         function createParticles() {
             const container = document.body;
             for (let i = 0; i < 25; i++) {
