@@ -11,11 +11,11 @@
         body {
             margin: 0;
             padding: 0;
-            /* 基础深色背景（防止图片加载失败时纯白） */
             background-color: #120524; 
             font-family: 'LXGW WenKai TC', 'KaiTi', '楷体', sans-serif;
             display: flex;
-            justify-content: center;
+            flex-direction: column; /* 改为垂直布局 */
+            justify-content: center; /* 主内容居中 */
             align-items: center;
             min-height: 100vh;
             overflow: hidden;
@@ -23,7 +23,7 @@
             text-align: center;
         }
 
-        /* --- 新增：动态背景图层 --- */
+        /* --- 动态背景图层 --- */
         .bg-image-layer {
             position: fixed;
             top: 0;
@@ -31,11 +31,9 @@
             width: 100vw;
             height: 100vh;
             z-index: -2;
-            /* 这里替换成你上传的图片名字 */
             background-image: url('picture1.jpg'); 
             background-size: cover;
             background-position: center;
-            /* 缓慢放大缩小的动画，产生运动感 */
             animation: bgMotion 25s ease-in-out infinite alternate;
         }
 
@@ -44,18 +42,18 @@
             100% { transform: scale(1.1); }
         }
 
-        /* 增加一层淡淡的滤镜，让背景变暗一点点，保证白色文字清晰可见 */
+        /* 调整了遮罩透明度，让背景图更亮一点 */
         .bg-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(18, 5, 36, 0.4); /* 40%的深紫色遮罩 */
+            background: rgba(18, 5, 36, 0.25); /* 从0.4降到0.25 */
             z-index: -1;
         }
 
-        /* --- 动态极光/星云特效（保留，增加层次） --- */
+        /* --- 极光特效保留 --- */
         .aurora-bg {
             position: fixed;
             top: 0;
@@ -73,7 +71,7 @@
             height: 60vw;
             border-radius: 50%;
             filter: blur(80px);
-            opacity: 0.3; /* 调低了透明度，以免抢了背景图的风头 */
+            opacity: 0.2; /* 进一步调低极光，让背景图更清晰 */
             animation: floatLight 15s infinite alternate ease-in-out;
         }
 
@@ -97,7 +95,7 @@
             100% { transform: translate(-5vw, 15vh) scale(0.9); }
         }
 
-        /* --- 飘落爱心和星光特效 --- */
+        /* --- 飘落爱心和星光 --- */
         .heart, .star {
             position: absolute;
             top: -10vh;
@@ -129,45 +127,37 @@
             100% { opacity: 1; }
         }
 
-        /* --- 卡片内容区 --- */
+        /* --- 去掉深色框，改用文字发光 --- */
         .card {
-            /* 为了配合淡色背景，卡片用深色毛玻璃，让文字更突出 */
-            background: rgba(30, 20, 50, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 30px 40px 25px 40px;
-            border-radius: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+            background: transparent; /* 去掉背景色 */
+            padding: 20px 40px;
             z-index: 10;
             animation: popIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
             transform: scale(0);
-            max-width: 95vw;
-            position: relative;
+            max-width: 90vw;
+            /* 关键：加上文字发光，避免淡色背景看不清字 */
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5); 
+            margin-bottom: 120px; /* 给底部留出播放器的空间 */
         }
         @keyframes popIn { to { transform: scale(1); } }
 
-        .card:hover {
-            box-shadow: 0 25px 60px rgba(255, 107, 129, 0.3), inset 0 0 30px rgba(255, 255, 255, 0.2);
-            transition: all 0.5s ease;
-        }
-
-        /* 蛋糕图标动画 */
+        /* 蛋糕图标 */
         .cake {
             font-size: 4.5em;
             margin: 0 0 10px 0;
             animation: bounce 1.5s infinite alternate ease-in-out;
             display: inline-block;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); /* 蛋糕加阴影，悬浮感 */
         }
         @keyframes bounce {
             from { transform: translateY(0) scale(1); }
             to { transform: translateY(-15px) scale(1.05); }
         }
 
-        /* 标题发光与渐变 */
+        /* 标题 */
         h1 {
             font-family: 'Ma Shan Zheng', 'KaiTi', cursive;
-            font-size: 3em;
+            font-size: 3.2em;
             margin: 0 0 15px 0;
             background: -webkit-linear-gradient(45deg, #f6d365, #fda085, #f6d365);
             background-size: 200% auto;
@@ -176,55 +166,42 @@
             animation: shine 3s linear infinite, pulse 2s infinite alternate;
             font-weight: normal;
             letter-spacing: 2px;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)); /* 标题强阴影 */
         }
         @keyframes shine { to { background-position: 200% center; } }
         @keyframes pulse {
-            from { transform: scale(1); filter: drop-shadow(0 0 5px rgba(253, 160, 133, 0.5)); }
-            to { transform: scale(1.05); filter: drop-shadow(0 0 20px rgba(253, 160, 133, 0.8)); }
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
         }
 
-        /* --- 实时计时器区域 --- */
+        /* --- 全新极简计时器（无方块，纯文字） --- */
         .timer-container {
-            margin: 15px 0 20px 0;
+            margin: 20px 0;
             animation: fadeIn 2s ease-in-out;
         }
         .timer-title {
-            font-size: 1.05em;
+            font-size: 1.1em;
             color: #ff9a9e;
-            margin-bottom: 8px;
-            letter-spacing: 1px;
+            margin-bottom: 5px;
+            letter-spacing: 2px;
         }
         .timer-box {
             display: flex;
             justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-        .time-block {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            padding: 8px 12px;
-            min-width: 50px;
-            box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
+            align-items: baseline; /* 底部对齐 */
         }
         .time-num {
-            font-size: 1.5em;
+            font-size: 2.8em; /* 数字更大 */
             font-weight: bold;
             color: #fff;
-            text-shadow: 0 0 10px rgba(255,255,255,0.5);
-            display: block;
+            text-shadow: 0 0 20px rgba(255, 154, 158, 0.8), 0 2px 10px rgba(0,0,0,0.8);
+            display: inline-block;
+            margin-right: 8px;
+            font-family: 'Arial', sans-serif;
         }
         .time-label {
-            font-size: 0.75em;
-            color: #ddd;
-            margin-top: 3px;
-        }
-        .colon {
-            font-size: 1.2em;
-            color: #fff;
-            font-weight: bold;
-            padding-bottom: 12px;
+            font-size: 1.2em; 
+            color: #e0e0e0;
         }
 
         @keyframes fadeIn {
@@ -232,39 +209,40 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* 祝福语文字 */
+        /* 祝福语 */
         p {
-            font-size: 1.1em;
-            line-height: 1.6;
-            color: #e0e0e0;
-            margin: 8px 0;
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #fff;
+            margin: 15px 0;
             animation: fadeIn 2s ease-in-out 0.5s both;
         }
 
-        /* --- 主录音播放按钮 --- */
+        /* 主录音播放按钮 */
         .play-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 2px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.8);
             border-radius: 50px;
-            padding: 10px 30px;
-            font-size: 1.1em;
+            padding: 12px 35px;
+            font-size: 1.2em;
             color: white;
             cursor: pointer;
-            margin-top: 15px;
+            margin-top: 20px;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             font-family: inherit;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             margin-left: auto;
             margin-right: auto;
             outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
         .play-btn:hover {
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.3);
             transform: scale(1.08);
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
         }
         .play-btn:active { transform: scale(0.95); }
         
@@ -273,57 +251,67 @@
             border-color: #ff9a9e !important;
         }
         @keyframes playingBounce {
-            from { transform: scale(1); box-shadow: 0 0 10px rgba(255, 107, 129, 0.3); }
-            to { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 107, 129, 0.6); }
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
         }
 
-        /* --- 背景音乐播放器控制区 --- */
+        /* 署名 */
+        .signature {
+            font-size: 1.2em;
+            margin-top: 30px;
+            margin-bottom: 0;
+            color: #fda085;
+            animation: fadeIn 2s ease-in-out 1s both;
+        }
+
+        /* --- 核心改动：底部播放器 --- */
         .bgm-control {
+            position: fixed; /* 固定在屏幕底部 */
+            bottom: 20px; /* 距离底部20px */
+            left: 50%;
+            transform: translateX(-50%);
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px dashed rgba(255,255,255,0.2);
-            position: relative;
+            background: rgba(0, 0, 0, 0.3); /* 给底部一个极淡的底色块，方便看清 */
+            padding: 10px 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 20;
+            animation: fadeIn 2s ease-in-out;
         }
         
         .bgm-buttons {
             display: flex;
             align-items: center;
             gap: 15px;
-            margin-bottom: 8px;
-            position: relative;
+            margin-bottom: 5px;
         }
 
         .bgm-play-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 50%;
-            width: 36px;
-            height: 36px;
+            width: 30px;
+            height: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             color: white;
-            font-size: 14px;
+            font-size: 12px;
             transition: 0.3s;
             outline: none;
         }
         .bgm-play-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.4);
         }
 
         .song-title {
-            font-size: 1em;
+            font-size: 0.9em;
             color: #ff9a9e;
-            margin-bottom: 12px;
-            max-width: 250px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            margin-bottom: 8px;
             letter-spacing: 1px;
         }
 
@@ -331,133 +319,108 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            position: relative;
         }
 
         .volume-hint {
-            font-size: 0.85em;
-            color: #ff9a9e;
-            margin-left: 10px;
-            transform: rotate(-3deg);
-            display: inline-block;
-            animation: fadeIn 2s ease-in-out 1.5s both;
+            font-size: 0.8em;
+            color: #e0e0e0;
+            margin-left: 5px;
+            opacity: 0.8;
         }
 
         input[type=range] {
             -webkit-appearance: none;
-            width: 80px;
+            width: 70px;
             background: transparent;
             cursor: pointer;
         }
         input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.3);
+            height: 3px;
+            background: rgba(255, 255, 255, 0.4);
             border-radius: 2px;
         }
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            height: 12px;
-            width: 12px;
+            height: 10px;
+            width: 10px;
             border-radius: 50%;
             background: #ff9a9e;
-            margin-top: -4px;
-            box-shadow: 0 0 5px rgba(255, 154, 158, 0.8);
+            margin-top: -3.5px;
         }
-
-        .signature {
-            font-size: 1.1em;
-            margin-top: 20px;
-            margin-bottom: 0;
-            color: #fda085;
-            opacity: 0.9;
-            animation: fadeIn 2s ease-in-out 1s both;
+        
+        /* 手机端适配：防止底部播放器挡住文字 */
+        @media (max-width: 600px) {
+            .card {
+                margin-bottom: 150px; /* 给底部留出更多空间 */
+            }
+            .timer-box {
+                flex-wrap: wrap;
+            }
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. 背景图片层（带缓慢放大动画） -->
     <div class="bg-image-layer"></div>
-    <!-- 2. 深色遮罩层（让文字清晰） -->
     <div class="bg-overlay"></div>
-    
-    <!-- 3. 极光特效层 -->
     <div class="aurora-bg">
         <div class="aurora pink"></div>
         <div class="aurora blue"></div>
     </div>
 
-    <!-- 4. 内容卡片 -->
+    <!-- 主内容区 -->
     <div class="card">
         <div class="cake">🎂</div>
         
         <h1>祝 我最亲爱的小王 生日快乐！</h1>
         
-        <!-- 实时计时器模块 -->
+        <!-- 极简计时器 -->
         <div class="timer-container">
             <div class="timer-title">我们已经在一起</div>
             <div class="timer-box">
-                <div class="time-block"><span class="time-num" id="days">0</span><span class="time-label">天</span></div>
-                <div class="colon">:</div>
-                <div class="time-block"><span class="time-num" id="hours">0</span><span class="time-label">时</span></div>
-                <div class="colon">:</div>
-                <div class="time-block"><span class="time-num" id="minutes">0</span><span class="time-label">分</span></div>
-                <div class="colon">:</div>
-                <div class="time-block"><span class="time-num" id="seconds">0</span><span class="time-label">秒</span></div>
+                <span class="time-num" id="days">0</span>
+                <span class="time-label">天</span>
             </div>
         </div>
 
         <p>愿你新的一岁里，所有的愿望都能实现，<br>愿你每一天都充满阳光和快乐。</p>
         <p>岁岁平安，万事胜意！</p>
 
-        <!-- 主录音模块 -->
         <audio id="myAudio" src="给小王的话.mp3"></audio>
         <button class="play-btn" onclick="togglePlay()" id="btn">
             <span id="btnIcon">▶</span> <span id="btnText">想跟你说的话</span>
         </button>
+        
+        <p class="signature">—— 来自：小毛</p>
+    </div>
 
-        <!-- 背景音乐模块 -->
-        <div class="bgm-control">
-            <div class="bgm-buttons">
-                <button class="bgm-play-btn" onclick="toggleBGM()" id="bgmPlayBtn" title="播放/暂停">▶</button>
-            </div>
-            
-            <div class="song-title" id="songTitleDisplay">圣诞快乐劳伦斯先生</div>
-
-            <audio id="bgmAudio" src="圣诞快乐劳伦斯先生.mp3" loop autoplay></audio>
-
-            <div class="bgm-volume">
-                <span style="font-size: 14px; opacity: 0.8;">🔊</span>
-                <input type="range" id="volumeControl" min="0" max="1" step="0.05" value="0.3">
-                <span class="volume-hint">可以在这里调节背景音量哈</span>
-            </div>
+    <!-- 底部播放器 -->
+    <div class="bgm-control">
+        <div class="bgm-buttons">
+            <button class="bgm-play-btn" onclick="toggleBGM()" id="bgmPlayBtn" title="播放/暂停">▶</button>
         </div>
         
-        <p class="signature">
-            —— 来自：小毛
-        </p>
+        <div class="song-title" id="songTitleDisplay">圣诞快乐劳伦斯先生</div>
+        <audio id="bgmAudio" src="圣诞快乐劳伦斯先生.mp3" loop autoplay></audio>
+
+        <div class="bgm-volume">
+            <span style="font-size: 12px; opacity: 0.8;">🔊</span>
+            <input type="range" id="volumeControl" min="0" max="1" step="0.05" value="0.3">
+            <span class="volume-hint">调节背景音量</span>
+        </div>
     </div>
 
     <script>
-        // ================= 1. 实时计时器逻辑 =================
+        // ================= 1. 精简版计时器逻辑 =================
         const startDate = new Date(2021, 11, 2, 0, 0, 0).getTime();
         function updateTimer() {
             const now = new Date().getTime();
             const distance = now - startDate;
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
             document.getElementById("days").innerText = days;
-            document.getElementById("hours").innerText = padZero(hours);
-            document.getElementById("minutes").innerText = padZero(minutes);
-            document.getElementById("seconds").innerText = padZero(seconds);
         }
-        function padZero(num) { return num < 10 ? "0" + num : num; }
-        setInterval(updateTimer, 1000);
-        updateTimer();
+        updateTimer(); // 每次刷新加载
 
         // ================= 2. 主录音播放控制 =================
         var myAudio = document.getElementById("myAudio");
@@ -500,14 +463,11 @@
             }
         }
 
-        // 突破浏览器限制：交互后自动播放
         document.body.addEventListener('click', function() {
             if (bgmAudio.paused) {
                 bgmAudio.play().then(() => {
                     bgmPlayBtn.innerHTML = "⏸";
-                }).catch(e => {
-                    console.log("自动播放被拦截，请手动点击播放按钮");
-                });
+                }).catch(e => {});
             }
         }, { once: true });
 
@@ -517,13 +477,10 @@
             }).catch(e => {});
         };
 
-        // ================= 4. 满屏飘落爱心 + 微光粒子特效 =================
+        // ================= 4. 粒子特效 =================
         function createParticles() {
             const container = document.body;
-            const heartCount = 25; 
-            const starCount = 20;  
-
-            for (let i = 0; i < heartCount; i++) {
+            for (let i = 0; i < 25; i++) {
                 let heart = document.createElement("div");
                 heart.classList.add("heart");
                 heart.innerHTML = "❤"; 
@@ -535,8 +492,7 @@
                 heart.style.opacity = Math.random() * 0.6 + 0.2;
                 container.appendChild(heart);
             }
-
-            for (let i = 0; i < starCount; i++) {
+            for (let i = 0; i < 20; i++) {
                 let star = document.createElement("div");
                 star.classList.add("star");
                 star.innerHTML = "✦"; 
