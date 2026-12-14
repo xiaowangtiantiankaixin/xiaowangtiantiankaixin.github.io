@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>生日快乐！</title>
     <style>
-        /* 引入外部手写/圆润字体 */
-        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap');
+        /* 引入两款优美的字体：马善政毛笔楷书（标题用） + 霞鹜文楷（正文用） */
+        @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=LXGW+WenKai+TC&display=swap');
 
         body {
             margin: 0;
@@ -14,7 +14,7 @@
             background: linear-gradient(135deg, #1f0b3b, #4a2583, #7597de);
             background-size: 400% 400%;
             animation: gradientBG 15s ease infinite;
-            font-family: 'ZCOOL KuaiLe', 'KaiTi', '楷体', 'Microsoft YaHei', sans-serif;
+            font-family: 'LXGW WenKai TC', 'KaiTi', '楷体', sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -83,14 +83,16 @@
 
         /* 标题发光与渐变 */
         h1 {
-            font-size: 2.6em;
+            /* 标题专用：马善政毛笔楷书 */
+            font-family: 'Ma Shan Zheng', 'KaiTi', cursive;
+            font-size: 3em;
             margin: 0 0 15px 0;
             background: -webkit-linear-gradient(45deg, #f6d365, #fda085, #f6d365);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: shine 3s linear infinite, pulse 2s infinite alternate;
-            font-weight: bold;
+            font-weight: normal; /* 毛笔字不需要加粗 */
             letter-spacing: 2px;
         }
         @keyframes shine { to { background-position: 200% center; } }
@@ -234,7 +236,7 @@
 
         /* 歌曲名字显示区 */
         .song-title {
-            font-size: 0.95em;
+            font-size: 1em;
             color: #ff9a9e;
             margin-bottom: 12px;
             max-width: 250px;
@@ -250,6 +252,16 @@
             align-items: center;
             gap: 8px;
             position: relative;
+        }
+
+        /* 新增：音量旁的手写小注释 */
+        .volume-hint {
+            font-size: 0.85em;
+            color: #ff9a9e;
+            margin-left: 10px;
+            transform: rotate(-3deg); /* 微微倾斜，增加手写感 */
+            display: inline-block;
+            animation: fadeIn 2s ease-in-out 1.5s both;
         }
 
         /* 音量滑块自定义样式 */
@@ -276,7 +288,7 @@
         }
 
         .signature {
-            font-size: 1.05em;
+            font-size: 1.1em;
             margin-top: 20px;
             margin-bottom: 0;
             color: #fda085;
@@ -309,29 +321,29 @@
         <p>愿你新的一岁里，所有的愿望都能实现，<br>愿你每一天都充满阳光和快乐。</p>
         <p>岁岁平安，万事胜意！</p>
 
-        <!-- 主录音模块 (音量固定，不受背景乐影响) -->
+        <!-- 主录音模块 -->
         <audio id="myAudio" src="给小王的话.mp3"></audio>
         <button class="play-btn" onclick="togglePlay()" id="btn">
             <span id="btnIcon">▶</span> <span id="btnText">想跟你说的话</span>
         </button>
 
-        <!-- 背景音乐模块 (单曲循环，独立音量) -->
+        <!-- 背景音乐模块 -->
         <div class="bgm-control">
             <div class="bgm-buttons">
-                <!-- 只有播放/暂停按钮 -->
                 <button class="bgm-play-btn" onclick="toggleBGM()" id="bgmPlayBtn" title="播放/暂停">▶</button>
             </div>
             
             <!-- 歌曲名字 -->
-            <div class="song-title" id="songTitleDisplay">Merry Christmas Mr. Lawrence</div>
+            <div class="song-title" id="songTitleDisplay">《Merry Christmas Mr. Lawrence》</div>
 
-            <!-- 单首背景音乐，开启 loop 循环，autoplay 尝试自动播放 -->
+            <!-- 单首背景音乐，确保你上传的文件名和这里一致 -->
             <audio id="bgmAudio" src="圣诞快乐劳伦斯先生.mp3" loop autoplay></audio>
 
             <div class="bgm-volume">
                 <span style="font-size: 14px; opacity: 0.8;">🔊</span>
-                <!-- 这个滑块只控制背景音乐的音量 -->
                 <input type="range" id="volumeControl" min="0" max="1" step="0.05" value="0.3">
+                <!-- 新增的小字注释 -->
+                <span class="volume-hint">可以在这里调节背景音量哈</span>
             </div>
         </div>
         
@@ -404,7 +416,6 @@
         }
 
         // ================= 4. 突破浏览器限制：交互后自动播放 =================
-        // 现代浏览器禁止页面一打开就出声。所以当用户第一次点击网页的任何地方时，自动触发背景音乐。
         document.body.addEventListener('click', function() {
             if (bgmAudio.paused) {
                 bgmAudio.play().then(() => {
@@ -413,14 +424,13 @@
                     console.log("自动播放被拦截，请手动点击播放按钮");
                 });
             }
-        }, { once: true }); // once: true 表示这个监听器只触发一次
+        }, { once: true });
 
-        // 尝试一开始就自动播放（部分允许自动播放的浏览器会生效）
         window.onload = function() {
             bgmAudio.play().then(() => {
                 bgmPlayBtn.innerHTML = "⏸";
             }).catch(e => {
-                // 如果被浏览器拦截了，按钮维持 ▶ 状态即可
+                // 拦截后保持原状
             });
         };
 
