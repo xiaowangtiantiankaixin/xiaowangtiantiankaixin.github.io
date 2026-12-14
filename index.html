@@ -3,15 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的第一个网站</title>
+    <title>生日快乐！</title>
     <style>
-        body { font-family: 'Microsoft YaHei', sans-serif; text-align: center; margin-top: 100px; background-color: #f4f5f7; }
-        h1 { color: #2c3e50; }
-        p { color: #555; font-size: 18px; }
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2b1055, #7597de);
+            font-family: 'Microsoft YaHei', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        /* 气球动画 */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 65px;
+            background-color: #ff6b81;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.8;
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 2px;
+            height: 15px;
+            background-color: white;
+            transform: translateX(-50%);
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        /* 卡片内容区 */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            z-index: 10;
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            transform: scale(0);
+        }
+        @keyframes popIn {
+            to { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-top: 0;
+            background: -webkit-linear-gradient(#f6d365, #fda085);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite alternate;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin: 15px 0;
+        }
+
+        /* 蛋糕图标 */
+        .cake {
+            font-size: 5em;
+            margin: 10px 0;
+            animation: bounce 1s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
     </style>
 </head>
 <body>
-    <h1>🎉 恭喜！你的网站建好了！</h1>
-    <p>这是小王天天开心发布的第一个网页。</p>
+
+    <!-- 飘动气球 -->
+    <div class="balloon" style="left: 10%; animation-delay: 0s; background-color: #ff4757;"></div>
+    <div class="balloon" style="left: 30%; animation-delay: 2s; background-color: #1e90ff;"></div>
+    <div class="balloon" style="left: 70%; animation-delay: 1s; background-color: #2ed573;"></div>
+    <div class="balloon" style="left: 90%; animation-delay: 3s; background-color: #eccc68;"></div>
+
+    <div class="card">
+        <div class="cake">🎂</div>
+        
+        <!-- 修改这里：把“主角名字”换成过生日的人的名字 -->
+        <h1>祝 我亲爱的小王 生日快乐！</h1>
+        
+        <!-- 修改这里：把下面两段话换成你想对他/她说的话 -->
+        <p>愿你新的一岁里所有的愿望都能实现，<br>愿你每一天都充满阳光和快乐。</p>
+        <p>岁岁平安，身体健康，合家欢乐，万事胜意！</p>
+        
+        <!-- 修改这里：把“你的名字”换成你的署名 -->
+        <p style="font-size: 1em; margin-top: 30px; color: #fda085;">
+            —— 来自：小毛
+        </p>
+    </div>
+
 </body>
 </html>
