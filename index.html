@@ -11,7 +11,7 @@
         body {
             margin: 0;
             padding: 0;
-            /* 基础深色背景，极光会在上面叠加 */
+            /* 基础深色背景（防止图片加载失败时纯白） */
             background-color: #120524; 
             font-family: 'LXGW WenKai TC', 'KaiTi', '楷体', sans-serif;
             display: flex;
@@ -23,7 +23,39 @@
             text-align: center;
         }
 
-        /* --- 动态极光/星云背景特效 --- */
+        /* --- 新增：动态背景图层 --- */
+        .bg-image-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            /* 这里替换成你上传的图片名字 */
+            background-image: url('picture1.jpg'); 
+            background-size: cover;
+            background-position: center;
+            /* 缓慢放大缩小的动画，产生运动感 */
+            animation: bgMotion 25s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgMotion {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* 增加一层淡淡的滤镜，让背景变暗一点点，保证白色文字清晰可见 */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(18, 5, 36, 0.4); /* 40%的深紫色遮罩 */
+            z-index: -1;
+        }
+
+        /* --- 动态极光/星云特效（保留，增加层次） --- */
         .aurora-bg {
             position: fixed;
             top: 0;
@@ -32,7 +64,7 @@
             height: 100vh;
             z-index: -1;
             overflow: hidden;
-            background: #120524;
+            pointer-events: none;
         }
 
         .aurora {
@@ -41,7 +73,7 @@
             height: 60vw;
             border-radius: 50%;
             filter: blur(80px);
-            opacity: 0.5;
+            opacity: 0.3; /* 调低了透明度，以免抢了背景图的风头 */
             animation: floatLight 15s infinite alternate ease-in-out;
         }
 
@@ -80,7 +112,6 @@
             animation: fall linear infinite;
         }
         
-        /* 闪烁的星光 */
         .star {
             color: #ffffff;
             font-size: 8px;
@@ -100,7 +131,8 @@
 
         /* --- 卡片内容区 --- */
         .card {
-            background: rgba(255, 255, 255, 0.08);
+            /* 为了配合淡色背景，卡片用深色毛玻璃，让文字更突出 */
+            background: rgba(30, 20, 50, 0.6);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             padding: 30px 40px 25px 40px;
@@ -345,12 +377,18 @@
 </head>
 <body>
 
-    <!-- 新增：背景极光层 -->
+    <!-- 1. 背景图片层（带缓慢放大动画） -->
+    <div class="bg-image-layer"></div>
+    <!-- 2. 深色遮罩层（让文字清晰） -->
+    <div class="bg-overlay"></div>
+    
+    <!-- 3. 极光特效层 -->
     <div class="aurora-bg">
         <div class="aurora pink"></div>
         <div class="aurora blue"></div>
     </div>
 
+    <!-- 4. 内容卡片 -->
     <div class="card">
         <div class="cake">🎂</div>
         
@@ -385,10 +423,8 @@
                 <button class="bgm-play-btn" onclick="toggleBGM()" id="bgmPlayBtn" title="播放/暂停">▶</button>
             </div>
             
-            <!-- 修改了这里显示的歌名 -->
             <div class="song-title" id="songTitleDisplay">圣诞快乐劳伦斯先生</div>
 
-            <!-- 单首背景音乐（确保 GitHub 里的文件名完全一致） -->
             <audio id="bgmAudio" src="圣诞快乐劳伦斯先生.mp3" loop autoplay></audio>
 
             <div class="bgm-volume">
@@ -487,7 +523,6 @@
             const heartCount = 25; 
             const starCount = 20;  
 
-            // 生成爱心
             for (let i = 0; i < heartCount; i++) {
                 let heart = document.createElement("div");
                 heart.classList.add("heart");
@@ -501,7 +536,6 @@
                 container.appendChild(heart);
             }
 
-            // 生成星光
             for (let i = 0; i < starCount; i++) {
                 let star = document.createElement("div");
                 star.classList.add("star");
