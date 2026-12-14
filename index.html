@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>生日快乐！</title>
     <style>
-        /* 引入字体 */
         @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=LXGW+WenKai+TC&display=swap');
 
         body {
@@ -14,8 +13,8 @@
             background-color: #120524; 
             font-family: 'LXGW WenKai TC', 'KaiTi', '楷体', sans-serif;
             display: flex;
-            flex-direction: column; /* 改为垂直布局 */
-            justify-content: center; /* 主内容居中 */
+            flex-direction: column;
+            justify-content: center;
             align-items: center;
             min-height: 100vh;
             overflow: hidden;
@@ -42,18 +41,18 @@
             100% { transform: scale(1.1); }
         }
 
-        /* 调整了遮罩透明度，让背景图更亮一点 */
+        /* 调节背景暗度，让文字对比度更好 */
         .bg-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: rgba(18, 5, 36, 0.25); /* 从0.4降到0.25 */
+            background: rgba(18, 5, 36, 0.32); 
             z-index: -1;
         }
 
-        /* --- 极光特效保留 --- */
+        /* 极光特效 */
         .aurora-bg {
             position: fixed;
             top: 0;
@@ -71,7 +70,7 @@
             height: 60vw;
             border-radius: 50%;
             filter: blur(80px);
-            opacity: 0.2; /* 进一步调低极光，让背景图更清晰 */
+            opacity: 0.25;
             animation: floatLight 15s infinite alternate ease-in-out;
         }
 
@@ -95,7 +94,7 @@
             100% { transform: translate(-5vw, 15vh) scale(0.9); }
         }
 
-        /* --- 飘落爱心和星光 --- */
+        /* 飘落爱心和星光 */
         .heart, .star {
             position: absolute;
             top: -10vh;
@@ -127,81 +126,81 @@
             100% { opacity: 1; }
         }
 
-        /* --- 去掉深色框，改用文字发光 --- */
+        /* --- 主内容区：无框悬浮 + 强光晕保证可读性 --- */
         .card {
-            background: transparent; /* 去掉背景色 */
+            background: transparent; 
             padding: 20px 40px;
             z-index: 10;
             animation: popIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
             transform: scale(0);
             max-width: 90vw;
-            /* 关键：加上文字发光，避免淡色背景看不清字 */
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.5); 
-            margin-bottom: 120px; /* 给底部留出播放器的空间 */
+            margin-bottom: 130px; 
+            /* 强化文字阴影，让白字在花海里清晰可见 */
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 4px 15px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 0, 0, 0.4); 
         }
         @keyframes popIn { to { transform: scale(1); } }
 
-        /* 蛋糕图标 */
         .cake {
             font-size: 4.5em;
             margin: 0 0 10px 0;
             animation: bounce 1.5s infinite alternate ease-in-out;
             display: inline-block;
-            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); /* 蛋糕加阴影，悬浮感 */
+            filter: drop-shadow(0 6px 15px rgba(0,0,0,0.6));
         }
         @keyframes bounce {
             from { transform: translateY(0) scale(1); }
             to { transform: translateY(-15px) scale(1.05); }
         }
 
-        /* 标题 */
+        /* 标题：改为更亮更柔的配色，加上深色强阴影 */
         h1 {
             font-family: 'Ma Shan Zheng', 'KaiTi', cursive;
-            font-size: 3.2em;
+            font-size: 3.4em;
             margin: 0 0 15px 0;
-            background: -webkit-linear-gradient(45deg, #f6d365, #fda085, #f6d365);
+            background: -webkit-linear-gradient(45deg, #fff6d6, #ffcf96, #fff6d6);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             animation: shine 3s linear infinite, pulse 2s infinite alternate;
             font-weight: normal;
-            letter-spacing: 2px;
-            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6)); /* 标题强阴影 */
+            letter-spacing: 3px;
+            filter: drop-shadow(0 3px 6px rgba(0,0,0,0.85)) drop-shadow(0 0 25px rgba(255, 154, 158, 0.6));
         }
         @keyframes shine { to { background-position: 200% center; } }
         @keyframes pulse {
             from { transform: scale(1); }
-            to { transform: scale(1.05); }
+            to { transform: scale(1.04); }
         }
 
-        /* --- 全新极简计时器（无方块，纯文字） --- */
+        /* 极简计时器 */
         .timer-container {
-            margin: 20px 0;
+            margin: 15px 0 20px 0;
             animation: fadeIn 2s ease-in-out;
         }
         .timer-title {
-            font-size: 1.1em;
-            color: #ff9a9e;
+            font-size: 1.15em;
+            color: #ffb3ba;
             margin-bottom: 5px;
             letter-spacing: 2px;
+            font-weight: bold;
         }
         .timer-box {
             display: flex;
             justify-content: center;
-            align-items: baseline; /* 底部对齐 */
+            align-items: baseline;
         }
         .time-num {
-            font-size: 2.8em; /* 数字更大 */
+            font-size: 3em; 
             font-weight: bold;
-            color: #fff;
-            text-shadow: 0 0 20px rgba(255, 154, 158, 0.8), 0 2px 10px rgba(0,0,0,0.8);
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 154, 158, 0.9), 0 3px 8px rgba(0,0,0,0.9);
             display: inline-block;
             margin-right: 8px;
             font-family: 'Arial', sans-serif;
         }
         .time-label {
-            font-size: 1.2em; 
-            color: #e0e0e0;
+            font-size: 1.3em; 
+            color: #fff;
         }
 
         @keyframes fadeIn {
@@ -209,22 +208,23 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* 祝福语 */
         p {
-            font-size: 1.2em;
+            font-size: 1.25em;
             line-height: 1.8;
             color: #fff;
-            margin: 15px 0;
+            margin: 12px 0;
+            font-weight: 500;
             animation: fadeIn 2s ease-in-out 0.5s both;
         }
 
         /* 主录音播放按钮 */
         .play-btn {
-            background: rgba(255, 255, 255, 0.15);
-            border: 2px solid rgba(255, 255, 255, 0.8);
+            background: rgba(40, 20, 60, 0.45); /* 给按钮加一点半透明深底，防止花海干扰 */
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.85);
             border-radius: 50px;
-            padding: 12px 35px;
-            font-size: 1.2em;
+            padding: 12px 38px;
+            font-size: 1.25em;
             color: white;
             cursor: pointer;
             margin-top: 20px;
@@ -237,12 +237,12 @@
             margin-left: auto;
             margin-right: auto;
             outline: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
         }
         .play-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.25);
             transform: scale(1.08);
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
         }
         .play-btn:active { transform: scale(0.95); }
         
@@ -255,82 +255,82 @@
             to { transform: scale(1.05); }
         }
 
-        /* 署名 */
         .signature {
-            font-size: 1.2em;
-            margin-top: 30px;
+            font-size: 1.25em;
+            margin-top: 25px;
             margin-bottom: 0;
-            color: #fda085;
-            animation: fadeIn 2s ease-in-out 1s both;
+            color: #ffd1a9;
+            font-weight: bold;
         }
 
-        /* --- 核心改动：底部播放器 --- */
+        /* --- 底部播放器：做得更小巧精致，并加一点深色毛玻璃防看不清 --- */
         .bgm-control {
-            position: fixed; /* 固定在屏幕底部 */
-            bottom: 20px; /* 距离底部20px */
+            position: fixed; 
+            bottom: 18px; 
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            flex-direction: column;
+            flex-direction: row; /* 改为横向排列，更省高度更精致 */
             align-items: center;
-            background: rgba(0, 0, 0, 0.3); /* 给底部一个极淡的底色块，方便看清 */
-            padding: 10px 30px;
-            border-radius: 30px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.1);
+            gap: 15px;
+            background: rgba(20, 10, 35, 0.55); 
+            padding: 8px 22px;
+            border-radius: 50px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.18);
             z-index: 20;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
             animation: fadeIn 2s ease-in-out;
         }
         
         .bgm-buttons {
             display: flex;
             align-items: center;
-            gap: 15px;
-            margin-bottom: 5px;
         }
 
         .bgm-play-btn {
             background: rgba(255, 255, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.4);
             border-radius: 50%;
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             color: white;
-            font-size: 12px;
+            font-size: 11px;
             transition: 0.3s;
             outline: none;
         }
         .bgm-play-btn:hover {
             background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
         }
 
         .song-title {
             font-size: 0.9em;
-            color: #ff9a9e;
-            margin-bottom: 8px;
+            color: #ffb3ba;
             letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         .bgm-volume {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .volume-hint {
             font-size: 0.8em;
-            color: #e0e0e0;
-            margin-left: 5px;
-            opacity: 0.8;
+            color: #ddd;
+            opacity: 0.85;
+            white-space: nowrap;
         }
 
         input[type=range] {
             -webkit-appearance: none;
-            width: 70px;
+            width: 65px;
             background: transparent;
             cursor: pointer;
         }
@@ -349,14 +349,16 @@
             margin-top: -3.5px;
         }
         
-        /* 手机端适配：防止底部播放器挡住文字 */
-        @media (max-width: 600px) {
-            .card {
-                margin-bottom: 150px; /* 给底部留出更多空间 */
+        @media (max-width: 650px) {
+            .card { margin-bottom: 140px; }
+            h1 { font-size: 2.4em; }
+            .bgm-control {
+                flex-direction: column;
+                gap: 6px;
+                padding: 8px 20px;
+                width: 80vw;
             }
-            .timer-box {
-                flex-wrap: wrap;
-            }
+            .volume-hint { display: none; } /* 手机小屏隐藏多余文字防止拥挤 */
         }
     </style>
 </head>
@@ -420,7 +422,7 @@
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             document.getElementById("days").innerText = days;
         }
-        updateTimer(); // 每次刷新加载
+        updateTimer();
 
         // ================= 2. 主录音播放控制 =================
         var myAudio = document.getElementById("myAudio");
